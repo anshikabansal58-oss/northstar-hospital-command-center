@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Northstar · Hospital Command Center</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/patient-search.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Northstar home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v22M5 16h22M8.2 8.2l15.6 15.6m0-15.6L8.2 23.8"/><circle cx="16" cy="16" r="4.3"/></svg></span>
+        <span><strong>northstar</strong><small>CARE OPERATIONS</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-page="overview"><span class="nav-icon">◫</span>Command center</a>
+        <a class="nav-link" href="#flow" data-page="flow"><span class="nav-icon">↗</span>Patient flow <span class="nav-count">12</span></a>
+        <a class="nav-link" href="#resources" data-page="resources"><span class="nav-icon">▦</span>Resources</a>
+        <a class="nav-link" href="#agents" data-page="agents"><span class="nav-icon">✳</span>AI agents <span class="live-dot"></span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">?</span><strong>Need a hand?</strong><p>Visit the operations playbook for quick guidance.</p><a href="#playbook">Open playbook <span>↗</span></a></div>
+        <div class="profile"><div class="avatar">JM</div><div><strong>Jordan Miller</strong><small>House supervisor</small></div><button aria-label="Profile options" class="more">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Northstar Medical Center</span><span class="crumb-sep">/</span><strong id="page-title">Command center</strong></div>
+        <div class="patient-search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="patient-search-input" type="search" aria-label="Find a synthetic patient by demo ID, unit, or status" placeholder="Find patient by demo ID or unit" autocomplete="off">
+          <div class="patient-results" id="patient-results" role="region" aria-live="polite" aria-label="Synthetic patient search results" hidden></div>
+        </div>
+        <div class="top-actions"><span class="live-status" id="connection-status"><i></i> Connecting…</span><span class="top-divider"></span><button class="icon-button" aria-label="Notifications">♧<b></b></button><button class="user-chip"><span class="avatar small">JM</span><span>Jordan Miller</span><span class="chevron">⌄</span></button></div>
+      </header>
+
+      <div class="content">
+        <section class="welcome-row" id="overview">
+          <div><div class="eyebrow"><span class="pulse"></span><span id="current-date"></span> <span class="eyebrow-sep">·</span> <span id="current-shift"></span></div><h1><span id="greeting-time">Hello</span>, Jordan <span class="wave">✳</span></h1><p class="welcome-copy">Here’s your operational picture for today. Let’s keep things moving.</p></div>
+          <div class="welcome-actions"><span class="updated-label">Updated <span id="updated-at">just now</span></span><button class="button button-outline" id="refresh-button"><span class="refresh-icon">↻</span> Refresh</button></div>
+        </section>
+
+        <section class="metric-grid" aria-label="Hospital overview metrics">
+          <article class="metric-card"><div class="metric-heading"><span>BED OCCUPANCY</span><span class="metric-icon blue">▥</span></div><div class="metric-value"><strong id="occupancy">87%</strong><span class="trend positive">↓ 2.4%</span></div><div class="metric-sub">184 <span class="muted">of 212 staffed beds</span></div><div class="mini-track"><i style="width:87%"></i></div></article>
+          <article class="metric-card"><div class="metric-heading"><span>ED HOLDS</span><span class="metric-icon amber">◷</span></div><div class="metric-value"><strong>12</strong><span class="trend negative">↑ 3</span></div><div class="metric-sub">Waiting for an inpatient bed</div><div class="metric-note warning"><i></i> 4 holds over 4 hours</div></article>
+          <article class="metric-card"><div class="metric-heading"><span>DISCHARGE READY</span><span class="metric-icon green">↗</span></div><div class="metric-value"><strong>7</strong><span class="trend positive">↑ 2</span></div><div class="metric-sub">Awaiting final operational steps</div><div class="metric-note good"><i></i> 3 expected before noon</div></article>
+          <article class="metric-card"><div class="metric-heading"><span>STAFF COVERAGE</span><span class="metric-icon violet">♧</span></div><div class="metric-value"><strong>94%</strong><span class="trend neutral">On target</span></div><div class="metric-sub">Across all active units</div><div class="mini-track staffing"><i style="width:94%"></i></div></article>
+        </section>
+
+        <section class="main-grid">
+          <article class="panel flow-panel" id="flow">
+            <div class="panel-header"><div><div class="panel-kicker">CAPACITY OVERVIEW</div><h2>Patient flow <span class="subtle-period">· Today</span></h2></div><button class="period-select">Last 24 hours <span>⌄</span></button></div>
+            <div class="chart-summary"><div><strong>38 <span>min</span></strong><small>Average ED wait</small></div><div class="chart-change">↓ 8 min <small>vs. last week</small></div><div class="legend"><span><i class="legend-blue"></i>Admissions</span><span><i class="legend-mint"></i>Discharges</span></div></div>
+            <div class="chart-wrap"><div class="y-axis"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div><svg class="flow-chart" viewBox="0 0 670 160" preserveAspectRatio="none" role="img" aria-label="Admissions and discharges over the last 24 hours"><defs><linearGradient id="fillBlue" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#6e8cff" stop-opacity=".18"/><stop offset="100%" stop-color="#6e8cff" stop-opacity="0"/></linearGradient><linearGradient id="fillMint" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#50cba9" stop-opacity=".14"/><stop offset="100%" stop-color="#50cba9" stop-opacity="0"/></linearGradient></defs><path class="gridline" d="M0 10H670M0 45H670M0 80H670M0 115H670M0 150H670"/><path class="area-blue" d="M0 105 C35 98 42 79 80 82 S126 111 160 91 S205 72 240 80 S280 57 320 65 S365 87 400 69 S445 51 480 59 S525 77 560 49 S620 42 670 31 V150 H0Z"/><path class="line-blue" d="M0 105 C35 98 42 79 80 82 S126 111 160 91 S205 72 240 80 S280 57 320 65 S365 87 400 69 S445 51 480 59 S525 77 560 49 S620 42 670 31"/><path class="area-mint" d="M0 128 C45 120 46 115 80 118 S125 130 160 119 S205 112 240 117 S285 101 320 108 S365 119 400 101 S445 107 480 99 S525 111 560 90 S620 97 670 78 V150 H0Z"/><path class="line-mint" d="M0 128 C45 120 46 115 80 118 S125 130 160 119 S205 112 240 117 S285 101 320 108 S365 119 400 101 S445 107 480 99 S525 111 560 90 S620 97 670 78"/></svg><div class="x-axis"><span>6 AM</span><span>9 AM</span><span>12 PM</span><span>3 PM</span><span>6 PM</span><span>9 PM</span><span>12 AM</span></div></div>
+          </article>
+          <article class="panel units-panel" id="resources"><div class="panel-header"><div><div class="panel-kicker">LIVE SNAPSHOT</div><h2>Unit capacity</h2></div><button class="text-button" data-nav="resources">View all <span>→</span></button></div><div class="unit-list" id="unit-list"></div><div class="capacity-foot"><span><i class="dot dot-high"></i>High</span><span><i class="dot dot-watch"></i>Watch</span><span><i class="dot dot-normal"></i>Normal</span></div></article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel recommendations-panel"><div class="panel-header"><div><div class="panel-kicker">HUMAN-IN-THE-LOOP</div><h2>Recommended actions <span class="small-count" id="pending-count">3 pending</span></h2></div><button class="text-button" data-nav="agents">View all <span>→</span></button></div><div id="recommendation-list" class="recommendation-list"></div><div class="panel-footer"><span><span class="shield">◇</span> AI suggestions require supervisor review</span><button id="run-agents" class="run-agents-button"><span>✳</span> Run agent analysis</button></div></article>
+          <article class="panel activity-panel" id="agents"><div class="panel-header"><div><div class="panel-kicker">MULTI-AGENT SYSTEM</div><h2>Agent activity <span class="agent-online"><i></i> All systems ready</span></h2></div><button class="dots-button" aria-label="More agent options">···</button></div><div class="agent-list" id="agent-list"></div><div class="agent-foot"><span class="ai-mode"><span class="spark">✳</span><span id="ai-mode">Local demo mode</span></span><span class="secure-mark">⌑ Secure workspace</span></div></article>
+        </section>
+        <footer class="disclaimer"><span>ⓘ</span> Operational decision support only. Not for clinical decision-making. All recommendations require human review.</footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
