@@ -20,6 +20,7 @@
       <div class="side-label">WORKSPACE</div>
       <nav class="nav-list" aria-label="Main navigation">
         <a class="nav-link active" href="#overview" data-page="overview"><span class="nav-icon">◫</span>Command center</a>
+        <a class="nav-link" href="#patients" data-page="patients"><span class="nav-icon">♙</span>Patient list <span class="nav-count">6</span></a>
         <a class="nav-link" href="#flow" data-page="flow"><span class="nav-icon">↗</span>Patient flow <span class="nav-count">12</span></a>
         <a class="nav-link" href="#resources" data-page="resources"><span class="nav-icon">▦</span>Resources</a>
         <a class="nav-link" href="#agents" data-page="agents"><span class="nav-icon">✳</span>AI agents <span class="live-dot"></span></a>
@@ -52,6 +53,20 @@
           <article class="metric-card"><div class="metric-heading"><span>ED HOLDS</span><span class="metric-icon amber">◷</span></div><div class="metric-value"><strong>12</strong><span class="trend negative">↑ 3</span></div><div class="metric-sub">Waiting for an inpatient bed</div><div class="metric-note warning"><i></i> 4 holds over 4 hours</div></article>
           <article class="metric-card"><div class="metric-heading"><span>DISCHARGE READY</span><span class="metric-icon green">↗</span></div><div class="metric-value"><strong>7</strong><span class="trend positive">↑ 2</span></div><div class="metric-sub">Awaiting final operational steps</div><div class="metric-note good"><i></i> 3 expected before noon</div></article>
           <article class="metric-card"><div class="metric-heading"><span>STAFF COVERAGE</span><span class="metric-icon violet">♧</span></div><div class="metric-value"><strong>94%</strong><span class="trend neutral">On target</span></div><div class="metric-sub">Across all active units</div><div class="mini-track staffing"><i style="width:94%"></i></div></article>
+        </section>
+
+        <section class="panel patient-list-panel" id="patients" aria-labelledby="patient-list-title">
+          <div class="panel-header patient-list-header">
+            <div><div class="panel-kicker">PATIENT FLOW</div><h2 id="patient-list-title">Patient list <span class="small-count" id="patient-list-count">Loading…</span></h2></div>
+            <label class="patient-list-filter"><span aria-hidden="true">⌕</span><input id="patient-list-filter" type="search" aria-label="Filter patient list by ID, unit, location, or status" placeholder="Filter patients"></label>
+          </div>
+          <p class="patient-list-note"><span>ⓘ</span> Synthetic demo records only. No real patient information is shown.</p>
+          <div class="patient-table-scroll">
+            <table class="patient-table">
+              <thead><tr><th scope="col">DEMO ID</th><th scope="col">UNIT</th><th scope="col">LOCATION</th><th scope="col">OPERATIONAL STATUS</th><th scope="col">TIME</th></tr></thead>
+              <tbody id="patient-list-body"><tr><td class="patient-table-message" colspan="5">Loading demo patients…</td></tr></tbody>
+            </table>
+          </div>
         </section>
 
         <section class="main-grid">

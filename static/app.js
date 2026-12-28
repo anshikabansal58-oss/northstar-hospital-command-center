@@ -4,6 +4,8 @@ const recommendationList = $("#recommendation-list");
 const agentList = $("#agent-list");
 const patientSearchInput = $("#patient-search-input");
 const patientResults = $("#patient-results");
+const patientListBody = $("#patient-list-body");
+const patientListFilter = $("#patient-list-filter");
 let toastTimer;
 let patientSearchSequence = 0;
 let patientSearchTimer;
@@ -42,6 +44,34 @@ function renderRecommendations(items) {
 
 function renderAgents(agents) {
   agentList.innerHTML = agents.map((agent) => `<div class="agent-row"><span class="agent-badge" style="color:${agent.color};background:${agent.color}19">✳</span><div class="agent-copy"><strong>${escapeHtml(agent.name)}</strong><small>${escapeHtml(agent.summary || agent.description)}</small></div><span class="agent-state"><i></i>Ready</span></div>`).join("");
+}
+
+function renderPatientList(patients) {
+  $("#patient-list-count").textContent = `${patients.length} demo records`;
+  if (!patients.length) {
+    patientListBody.innerHTML = '<tr><td class="patient-table-message" colspan="5">No synthetic demo records are available.</td></tr>';
+    return;
+  }
+  patientListBody.innerHTML = patients.map((patient) => {
+    const statusClass = patient.status === "Awaiting bed placement" ? "hold"
+      : patient.status === "Discharge steps in progress" ? "discharge" : "active";
+    return `<tr><td><span class="patient-table-id">${escapeHtml(patient.id)}</span><span class="patient-table-tag">DEMO</span></td><td>${escapeHtml(patient.unit)}</td><td>${escapeHtml(patient.location)}</td><td><span class="patient-status-chip ${statusClass}"><i></i>${escapeHtml(patient.status)}</span></td><td class="patient-table-time">${escapeHtml(patient.elapsed)}</td></tr>`;
+  }).join("");
+  filterPatientList();
+}
+
+function filterPatientList() {
+  const query = patientListFilter.value.trim().toLocaleLowerCase();
+  let visible = 0;
+  patientListBody.querySelector(".patient-filter-empty")?.remove();
+  patientListBody.querySelectorAll("tr").forEach((row) => {
+    const matches = !query || row.textContent.toLocaleLowerCase().includes(query);
+    row.hidden = !matches;
+    if (matches) visible += 1;
+  });
+  if (query && visible === 0 && !patientListBody.querySelector(".patient-table-message")) {
+    patientListBody.insertAdjacentHTML("beforeend", '<tr class="patient-filter-empty"><td class="patient-table-message" colspan="5">No matching demo patients.</td></tr>');
+  }
 }
 
 function escapeHtml(value) {
@@ -139,6 +169,7 @@ async function loadState() {
   const state = await response.json();
   $("#occupancy").textContent = `${Math.round(state.metrics.occupied / state.metrics.beds * 100)}%`;
   renderUnits(state.units);
+  renderPatientList(state.patients);
   renderRecommendations(state.recommendations);
   renderAgents(state.agents);
   $("#ai-mode").textContent = state.llm_enabled ? "LLM agents · connected" : "Local demo mode";
@@ -168,6 +199,7 @@ async function refresh() {
 }
 
 $("#refresh-button").addEventListener("click", refresh);
+patientListFilter.addEventListener("input", filterPatientList);
 $("#run-agents").addEventListener("click", async (event) => {
   const button = event.currentTarget;
   button.disabled = true;

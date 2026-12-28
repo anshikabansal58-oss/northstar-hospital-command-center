@@ -170,12 +170,15 @@ class Handler(BaseHTTPRequestHandler):
             return
         if route == "/api/patients":
             query = parse_qs(parsed.query).get("q", [""])[0].strip().casefold()[:80]
-            matches = []
-            if len(query) >= 2:
+            if not query:
+                matches = DEMO_PATIENTS
+            elif len(query) >= 2:
                 matches = [
                     patient for patient in DEMO_PATIENTS
                     if query in " ".join(patient.values()).casefold()
                 ][:8]
+            else:
+                matches = []
             self.send_json({"patients": matches, "synthetic": True})
             return
         if route == "/api/state":
@@ -195,6 +198,7 @@ class Handler(BaseHTTPRequestHandler):
                     {"name":"Critical Care","occupied":22,"capacity":24,"status":"high"},
                     {"name":"Women & Infants","occupied":19,"capacity":26,"status":"normal"},
                 ],
+                "patients": DEMO_PATIENTS,
                 "recommendations": recommendations,
                 "agents": [{"id": a[0], "name": a[1], "description": a[2], "color": a[3],
                             "status": runs.get(a[0], {}).get("status", "ready"),
